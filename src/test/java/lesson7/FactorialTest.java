@@ -1,38 +1,38 @@
 package lesson7;
 
-import org.testng.annotations.DataProvider;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
-import static org.testng.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class FactorialTest {
+class FactorialTest {
 
-    @DataProvider(name = "validNumbers")
-    public Object[][] validNumbers() {
-        return new Object[][]{
-                {0, 1L},
-                {1, 1L},
-                {2, 2L},
-                {5, 120L},
-                {10, 3628800L},
-                {20, 2432902008176640000L}
-        };
+    @ParameterizedTest(name = "{0}! = {1}")
+    @CsvSource({
+            "0, 1",
+            "1, 1",
+            "2, 2",
+            "5, 120",
+            "10, 3628800",
+            "20, 2432902008176640000"
+    })
+    @DisplayName("Факториал корректных чисел")
+    void factorialOfValidNumbers(int n, long expected) {
+        assertEquals(expected, Factorial.factorial(n));
     }
 
-    @Test(dataProvider = "validNumbers", description = "Факториал корректных чисел")
-    public void factorialOfValidNumbers(int n, long expected) {
-        assertEquals(Factorial.factorial(n), expected);
+    @Test
+    @DisplayName("Отрицательное число вызывает исключение")
+    void negativeNumberThrows() {
+        assertThrows(IllegalArgumentException.class, () -> Factorial.factorial(-1));
     }
 
-    @Test(expectedExceptions = IllegalArgumentException.class,
-            description = "Отрицательное число вызывает исключение")
-    public void negativeNumberThrows() {
-        Factorial.factorial(-1);
-    }
-
-    @Test(expectedExceptions = IllegalArgumentException.class,
-            description = "Слишком большое число вызывает исключение (переполнение long)")
-    public void tooBigNumberThrows() {
-        Factorial.factorial(Factorial.MAX_N + 1);
+    @Test
+    @DisplayName("Слишком большое число вызывает исключение (переполнение long)")
+    void tooBigNumberThrows() {
+        assertThrows(IllegalArgumentException.class, () -> Factorial.factorial(Factorial.MAX_N + 1));
     }
 }

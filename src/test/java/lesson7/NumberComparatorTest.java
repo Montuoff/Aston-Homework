@@ -1,39 +1,40 @@
 package lesson7;
 
-import org.testng.annotations.DataProvider;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
-import static org.testng.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class NumberComparatorTest {
+class NumberComparatorTest {
 
-    @DataProvider(name = "pairs")
-    public Object[][] pairs() {
-        return new Object[][]{
-                {5, 3, 1},
-                {3, 5, -1},
-                {4, 4, 0},
-                {-1, -5, 1},
-                {-5, -1, -1},
-                {0, 0, 0}
-        };
+    @ParameterizedTest(name = "compare({0}, {1}) = {2}")
+    @CsvSource({
+            "5, 3, 1",
+            "3, 5, -1",
+            "4, 4, 0",
+            "-1, -5, 1",
+            "-5, -1, -1",
+            "0, 0, 0"
+    })
+    @DisplayName("Сравнение двух чисел")
+    void compare(int a, int b, int expected) {
+        assertEquals(expected, NumberComparator.compare(a, b));
     }
 
-    @Test(dataProvider = "pairs", description = "Сравнение двух чисел")
-    public void compare(int a, int b, int expected) {
-        assertEquals(NumberComparator.compare(a, b), expected);
+    @Test
+    @DisplayName("Сравнение на границах int")
+    void compareExtremes() {
+        assertEquals(-1, NumberComparator.compare(Integer.MIN_VALUE, Integer.MAX_VALUE));
+        assertEquals(1, NumberComparator.compare(Integer.MAX_VALUE, Integer.MIN_VALUE));
     }
 
-    @Test(description = "Сравнение на границах int")
-    public void compareExtremes() {
-        assertEquals(NumberComparator.compare(Integer.MIN_VALUE, Integer.MAX_VALUE), -1);
-        assertEquals(NumberComparator.compare(Integer.MAX_VALUE, Integer.MIN_VALUE), 1);
-    }
-
-    @Test(description = "Текстовое описание результата")
-    public void describe() {
-        assertEquals(NumberComparator.describe(5, 3), "5 больше 3");
-        assertEquals(NumberComparator.describe(3, 5), "3 меньше 5");
-        assertEquals(NumberComparator.describe(4, 4), "4 равно 4");
+    @Test
+    @DisplayName("Текстовое описание результата")
+    void describe() {
+        assertEquals("5 больше 3", NumberComparator.describe(5, 3));
+        assertEquals("3 меньше 5", NumberComparator.describe(3, 5));
+        assertEquals("4 равно 4", NumberComparator.describe(4, 4));
     }
 }

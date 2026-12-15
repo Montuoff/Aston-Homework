@@ -1,49 +1,56 @@
 package lesson7;
 
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
-import static org.testng.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class CalculatorTest {
+class CalculatorTest {
 
     private static final double DELTA = 1e-9;
 
-    @Test(description = "Сложение")
-    public void add() {
-        assertEquals(Calculator.add(2, 3), 5L);
-        assertEquals(Calculator.add(2, -3), -1L);
-        assertEquals(Calculator.add(0, 0), 0L);
+    @Test
+    @DisplayName("Сложение")
+    void add() {
+        assertEquals(5L, Calculator.add(2, 3));
+        assertEquals(-1L, Calculator.add(2, -3));
+        assertEquals(0L, Calculator.add(0, 0));
     }
 
-    @Test(description = "Сложение не переполняется на границе int")
-    public void addNoOverflow() {
-        assertEquals(Calculator.add(Integer.MAX_VALUE, 1), 2147483648L);
+    @Test
+    @DisplayName("Сложение не переполняется на границе int")
+    void addNoOverflow() {
+        assertEquals(2147483648L, Calculator.add(Integer.MAX_VALUE, 1));
     }
 
-    @Test(description = "Вычитание")
-    public void subtract() {
-        assertEquals(Calculator.subtract(2, 5), -3L);
-        assertEquals(Calculator.subtract(2, -5), 7L);
-        assertEquals(Calculator.subtract(4, 4), 0L);
+    @Test
+    @DisplayName("Вычитание")
+    void subtract() {
+        assertEquals(-3L, Calculator.subtract(2, 5));
+        assertEquals(7L, Calculator.subtract(2, -5));
+        assertEquals(0L, Calculator.subtract(4, 4));
     }
 
-    @Test(description = "Умножение")
-    public void multiply() {
-        assertEquals(Calculator.multiply(-4, 6), -24L);
-        assertEquals(Calculator.multiply(0, 12345), 0L);
-        assertEquals(Calculator.multiply(Integer.MAX_VALUE, 2), 4294967294L);
+    @Test
+    @DisplayName("Умножение")
+    void multiply() {
+        assertEquals(-24L, Calculator.multiply(-4, 6));
+        assertEquals(0L, Calculator.multiply(0, 12345));
+        assertEquals(4294967294L, Calculator.multiply(Integer.MAX_VALUE, 2));
     }
 
-    @Test(description = "Деление")
-    public void divide() {
-        assertEquals(Calculator.divide(7, 2), 3.5, DELTA);
-        assertEquals(Calculator.divide(-8, 2), -4.0, DELTA);
-        assertEquals(Calculator.divide(0, 5), 0.0, DELTA);
+    @Test
+    @DisplayName("Деление")
+    void divide() {
+        assertEquals(3.5, Calculator.divide(7, 2), DELTA);
+        assertEquals(-4.0, Calculator.divide(-8, 2), DELTA);
+        assertEquals(0.0, Calculator.divide(0, 5), DELTA);
     }
 
-    @Test(expectedExceptions = ArithmeticException.class,
-            description = "Деление на ноль вызывает ArithmeticException")
-    public void divideByZero() {
-        Calculator.divide(1, 0);
+    @Test
+    @DisplayName("Деление на ноль вызывает ArithmeticException")
+    void divideByZero() {
+        assertThrows(ArithmeticException.class, () -> Calculator.divide(1, 0));
     }
 }
