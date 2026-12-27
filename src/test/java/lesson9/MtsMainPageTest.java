@@ -24,7 +24,6 @@ class MtsMainPageTest {
 
     private static final String URL = "https://moskva.mts.ru/personal";
 
-    // Блок ищем по тексту заголовка: атрибуты _ngcontent-* меняются при каждой сборке сайта
     private static final String BLOCK =
             "//section[contains(@class,'mm-web-categories')][.//h2[.//span[text()='Самое нужное']]]";
 
@@ -76,7 +75,6 @@ class MtsMainPageTest {
             scrollTo(card);
             String name = card.getAttribute("title");
             WebElement icon = card.findElement(ICON);
-            // Иконки грузятся лениво; naturalWidth > 0 значит, что картинка действительно загрузилась
             wait.withMessage("Не загрузилась иконка: " + name).until(d -> (Boolean) js().executeScript(
                     "return arguments[0].complete && arguments[0].naturalWidth > 0;", icon));
             assertTrue(icon.isDisplayed(), "Не видна иконка: " + name);
@@ -92,7 +90,6 @@ class MtsMainPageTest {
 
         wait.until(ExpectedConditions.elementToBeClickable(link)).click();
 
-        // Ссылка с target="_blank", поэтому переключаемся на новую вкладку
         wait.until(ExpectedConditions.numberOfWindowsToBe(2));
         driver.getWindowHandles().stream()
                 .filter(handle -> !handle.equals(mainWindow))
@@ -105,8 +102,6 @@ class MtsMainPageTest {
     @Test
     @DisplayName("Поиск «Безлимиты» находит услугу «Безлимит на такси за границей»")
     void searchFindsTaxiService() {
-        // Открываем поиск и печатаем в поле, где стоит курсор, пока текст в нём не появится.
-        // Подсказку о выборе региона убираем, чтобы она не перекрывала кнопку
         wait.ignoring(ElementClickInterceptedException.class)
                 .ignoring(StaleElementReferenceException.class)
                 .ignoring(ElementNotInteractableException.class)
@@ -127,7 +122,6 @@ class MtsMainPageTest {
                     return false;
                 });
 
-        // Результаты подгружаются по мере ввода; неразрывные пробелы заменяем на обычные
         boolean found = wait
                 .ignoring(StaleElementReferenceException.class)
                 .withMessage("Услуга не найдена в результатах поиска")

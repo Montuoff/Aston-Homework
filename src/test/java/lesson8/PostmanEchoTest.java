@@ -1,4 +1,4 @@
-package postmanecho;
+package lesson7;
 
 import io.restassured.RestAssured;
 import io.restassured.config.EncoderConfig;
